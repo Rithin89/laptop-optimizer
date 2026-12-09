@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Laptop Optimizer | Field IT Support Portal</title>
+<meta name="description" content="Safely optimize and repair slow Windows 10/11 laptops without losing data, drivers or battery life.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3d91'/%3E%3Cpath d='M18 40l10-10 7 7 13-15' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0b2f6b; --blue:#1259c3; --blue-2:#1e6fe0; --sky:#eaf2fd; --sky-2:#f5f9ff;
+    --line:#d6e3f5; --ink:#14213d; --muted:#53627c; --green:#127a3a; --green-bg:#e8f6ee;
+    --amber:#8a5a00; --amber-bg:#fff6e0; --radius:12px;
+    --shadow:0 1px 2px rgba(11,47,107,.06),0 6px 20px rgba(11,47,107,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:16px}
+  a{color:var(--blue)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* Top bar */
+  .topbar{background:var(--navy);color:#fff}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.2px}
+  .brand-mark{width:34px;height:34px;border-radius:8px;background:#fff;display:grid;place-items:center}
+  .brand small{display:block;font-weight:400;opacity:.75;font-size:12px;letter-spacing:.4px;text-transform:uppercase}
+  .topnav{display:flex;gap:22px;font-size:14px}
+  .topnav a{color:#cfe0fb;text-decoration:none}
+  .topnav a:hover{color:#fff}
+
+  /* Hero */
+  .hero{background:linear-gradient(180deg,var(--sky) 0%,#fff 100%);border-bottom:1px solid var(--line)}
+  .hero .wrap{padding:56px 24px 48px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--blue);background:#fff;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+  h1{font-size:40px;line-height:1.15;margin:14px 0 12px;color:var(--navy);letter-spacing:-.5px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 26px;max-width:620px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:inherit;font-weight:600;border-radius:10px;padding:14px 22px;text-decoration:none;transition:transform .08s ease,box-shadow .15s ease,background .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:3px solid #9cc2ff;outline-offset:2px}
+  .btn-primary{background:var(--blue);color:#fff;font-size:18px;padding:18px 28px;box-shadow:0 6px 18px rgba(18,89,195,.28)}
+  .btn-primary:hover{background:var(--blue-2)}
+  .btn-secondary{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+  .btn-secondary:hover{background:var(--sky-2)}
+  .btn svg{flex:none}
+  .meta{font-size:13px;color:var(--muted);margin-top:12px}
+  .toast{margin-top:14px;font-size:14px;color:var(--green);background:var(--green-bg);border:1px solid #bfe5cd;border-radius:8px;padding:10px 12px;display:none}
+  .toast.show{display:block}
+
+  .hero-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .hero-card h3{margin:0 0 12px;font-size:15px;color:var(--navy)}
+  .stat{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+  .stat:first-of-type{border-top:0}
+  .stat b{color:var(--navy)}
+
+  /* Sections */
+  section{padding:56px 0}
+  section.alt{background:var(--sky-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:28px;color:var(--navy);margin:0 0 8px;letter-spacing:-.3px}
+  .sub{color:var(--muted);margin:0 0 30px;max-width:720px}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);position:relative}
+  .step-num{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;margin-bottom:14px}
+  .step h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+  .step code{background:var(--sky);padding:1px 6px;border-radius:5px;font-size:13px;color:var(--navy)}
+  .kbd{display:inline-block;border:1px solid #b9cbe6;border-bottom-width:2px;border-radius:6px;padding:0 7px;font-size:13px;background:#fff;color:var(--navy);font-weight:600}
+  .callout{margin-top:22px;display:flex;gap:14px;align-items:flex-start;background:var(--amber-bg);border:1px solid #f0d899;border-radius:var(--radius);padding:16px 18px;color:#5b4000;font-size:15px}
+  .callout b{color:#3d2b00}
+
+  /* Safety */
+  .safety{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .panel h3{margin:0 0 14px;font-size:18px;color:var(--navy);display:flex;align-items:center;gap:10px}
+  .panel.safe{border-top:4px solid var(--green)}
+  .panel.battery{border-top:4px solid var(--blue)}
+  ul.check{list-style:none;margin:0;padding:0}
+  ul.check li{position:relative;padding:7px 0 7px 30px;border-top:1px dashed var(--line);font-size:15px}
+  ul.check li:first-child{border-top:0}
+  ul.check li::before{content:"";position:absolute;left:0;top:10px;width:18px;height:18px;border-radius:50%;background:var(--green-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%23127a3a' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;border:1px solid #bfe5cd}
+  ul.check.blue li::before{background-color:var(--sky);border-color:var(--line);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%231259c3' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+  /* What it does */
+  table.ops{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:15px}
+  table.ops th,table.ops td{text-align:left;padding:13px 16px;border-top:1px solid var(--line);vertical-align:top}
+  table.ops thead th{background:var(--navy);color:#fff;border-top:0;font-weight:600;font-size:14px}
+  table.ops td:first-child{white-space:nowrap;font-weight:600;color:var(--navy);width:46px}
+  table.ops td:nth-child(2){font-weight:600;color:var(--ink);width:250px}
+  table.ops td:last-child{color:var(--muted)}
+  table.ops tr:nth-child(even) td{background:var(--sky-2)}
+
+  /* Restore */
+  .restore{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+  .restore .panel p{color:var(--muted);margin:0 0 12px}
+
+  /* FAQ */
+  details.faq{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:0 18px}
+  details.faq summary{cursor:pointer;padding:16px 0;font-weight:600;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:12px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";font-size:20px;line-height:1;color:var(--blue)}
+  details.faq[open] summary::after{content:"\2013"}
+  details.faq .ans{padding:0 0 16px;color:var(--muted);font-size:15px}
+
+  /* Source viewer */
+  .src-tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .tab{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--navy)}
+  .tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  pre.src{margin:0;max-height:440px;overflow:auto;background:#0e1a33;color:#d7e3ff;border-radius:var(--radius);padding:18px;font:13px/1.5 Consolas,"Cascadia Mono","Courier New",monospace;white-space:pre}
+
+  footer{background:var(--navy);color:#b9cdf0;font-size:13px}
+  footer .wrap{padding:26px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  @media (max-width:900px){
+    .hero .wrap,.safety,.restore{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    h1{font-size:31px}
+    .topnav{display:none}
+    table.ops td:nth-child(2){width:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8" stroke="#0b2f6b" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>Field IT Support Portal<small>Laptop Performance &amp; Repair</small></span>
+    </div>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#how">How to use</a>
+      <a href="#safety">Safety</a>
+      <a href="#what">What it does</a>
+      <a href="#restore">Restore</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Windows 10 &amp; Windows 11</span>
+        <h1>Deep Laptop Optimizer</h1>
+        <p class="lead">One fully automatic tool that speeds up and repairs slow company laptops. It does not delete your files, browser data, installed software or industrial USB/COM drivers, and it keeps the Balanced power plan so battery life on site is not affected.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" id="btn-optimizer" type="button">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download Deep Laptop Optimizer (.bat)
+          </button>
+        </div>
+        <div class="meta">File: <b>Deep_Laptop_Optimizer.bat</b> &middot; Version <span class="ver"></span> &middot; Generated in your browser, so nothing is uploaded</div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+      <aside class="hero-card" aria-label="At a glance">
+        <h3>At a glance</h3>
+        <div class="stat"><span>User prompts during run</span><b>None</b></div>
+        <div class="stat"><span>Typical run time</span><b>5&ndash;10 min</b></div>
+        <div class="stat"><span>Safety net</span><b>Restore point first</b></div>
+        <div class="stat"><span>Power plan</span><b>Balanced (kept)</b></div>
+        <div class="stat"><span>Output</span><b>Report on Desktop</b></div>
+      </aside>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>Three simple steps</h2>
+      <p class="sub">Connect the charger before you start. The tool runs by itself from start to finish.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Download</h3>
+          <p>Click the blue button above to download <code>Deep_Laptop_Optimizer.bat</code>. It will be saved to your Downloads folder.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Double-click &amp; click &ldquo;Yes&rdquo;</h3>
+          <p>Double-click the file. When Windows asks for permission, click <span class="kbd">Yes</span>. You do not need to right-click or choose &ldquo;Run as administrator&rdquo;.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Wait, then restart</h3>
+          <p>Leave it running for 5&ndash;10 minutes while it repairs and cleans the system. When the <b>green completion screen</b> appears, press any key and <b>restart the laptop</b>.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M12 3l10 18H2L12 3z" fill="#f2b632"/><path d="M12 10v5m0 3v.01" stroke="#3d2b00" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div>If a blue <b>&ldquo;Windows protected your PC&rdquo;</b> box appears, this is normal for downloaded scripts. Click <b>More info</b>, then <b>Run anyway</b>. On older laptops with a mechanical hard drive (HDD), the repair stage can take 20&ndash;30 minutes. Please do not close the window.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="safety">
+    <div class="wrap">
+      <h2>Data, driver &amp; battery safety</h2>
+      <p class="sub">The optimizer is designed for laptops used in the field. It only changes Windows performance settings and only cleans Windows temporary or cache folders.</p>
+      <div class="safety">
+        <div class="panel safe">
+          <h3>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="#127a3a"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Never touched
+          </h3>
+          <ul class="check">
+            <li>Your <b>Desktop</b>, <b>Documents</b>, <b>Downloads</b> and <b>Pictures</b> folders</li>
+            <li>Browser passwords, bookmarks, history and profiles (Chrome, Edge, Firefox)</li>
+            <li>All installed software and licences</li>
+            <li><b>Industrial USB / Serial / COM port drivers</b> for PLC, VFD and HMI tools. Old driver versions in the driver store are kept.</li>
+            <li>Saved Wi-Fi networks and passwords, and <b>static IP settings</b> on Ethernet adapters used for PLC connections</li>
+            <li>The Recycle Bin and any previous Windows installation</li>
+          </ul>
+        </div>
+        <div class="panel battery">
+          <h3>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2" fill="none" stroke="#1259c3" stroke-width="2"/><rect x="20" y="10" width="2" height="4" rx="1" fill="#1259c3"/><rect x="4" y="9" width="11" height="6" rx="1" fill="#1259c3"/></svg>
+            Battery-safe tuning
+          </h3>
+          <ul class="check blue">
+            <li>The <b>Balanced</b> power plan stays active. No &ldquo;High Performance&rdquo; plan is used, so the battery is not drained.</li>
+            <li>The processor scales from <b>5% to 100%</b> on battery and when plugged in, so the laptop is fast when busy and saves power when idle.</li>
+            <li>Disk-heavy background services (Superfetch, Search Indexing, Telemetry) are stopped, which also reduces battery use.</li>
+            <li>A <b>System Restore point</b> named <code>Before_Deep_Optimization</code> is created before any change is made.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <h2>What the optimizer does</h2>
+      <p class="sub">Every step runs automatically and is written to a log. Each step is protected, so if one step fails, the rest still run.</p>
+      <table class="ops">
+        <thead><tr><th>#</th><th>Stage</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>System snapshot</td><td>Records model, OS, CPU, RAM, drive type, battery health and the top processes <i>before</i> any change.</td></tr>
+          <tr><td>2</td><td>Safety restore point</td><td>Turns on System Restore for C: if it is off and creates the restore point <code>Before_Deep_Optimization</code>.</td></tr>
+          <tr><td>3</td><td>Services &amp; telemetry</td><td>Stops and disables SysMain, WSearch, DiagTrack, dmwappushservice and MapsBroker. Turns off auto-installed &ldquo;suggested&rdquo; apps and background Store apps.</td></tr>
+          <tr><td>4</td><td>Power &amp; UI tuning</td><td>Sets the Balanced plan with the processor at 5&ndash;100%. Sets visual effects to best performance (no transparency, animations or fades) while keeping smooth fonts and file thumbnails. Sets virtual memory to system-managed.</td></tr>
+          <tr><td>5</td><td>Deep safe cleanup</td><td>Cleans user and Windows Temp, Prefetch, the Windows Update download cache and the Delivery Optimization cache. Disk Cleanup also removes old logs, the thumbnail cache, error reports and old update files, using only approved categories.</td></tr>
+          <tr><td>6</td><td>Network refresh</td><td>Flushes the DNS cache and resets Winsock. Saved Wi-Fi profiles and static IP settings are kept.</td></tr>
+          <tr><td>7</td><td>Windows image repair</td><td><code>DISM /Online /Cleanup-Image /RestoreHealth</code> repairs the component store.</td></tr>
+          <tr><td>8</td><td>System file repair</td><td><code>sfc /scannow</code> checks and fixes protected Windows files.</td></tr>
+          <tr><td>9</td><td>Drive health check</td><td>Runs an online scan of C:. <code>chkdsk C: /f</code> is scheduled for the next restart <i>only</i> if errors or the dirty bit are found.</td></tr>
+          <tr><td>10</td><td>Diagnostic report</td><td>Saves <code>Laptop_Diagnostic_Report.txt</code> on the Desktop with the hardware summary, HDD/SSD bottleneck warning, battery wear, top processes, recommendations and a list of all completed actions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="alt" id="restore">
+    <div class="wrap restore">
+      <div class="panel">
+        <h3 style="margin-top:0;color:var(--navy)">Restore Windows defaults</h3>
+        <p>Need Windows Search indexing again (for example, for Outlook search), or want the normal animations and transparency back? This script turns those back on. It also sets SysMain, DiagTrack, dmwappushservice and MapsBroker back to Windows&rsquo; default startup types and re-enables background Store apps.</p>
+        <p>It works the same way: double-click it, click <span class="kbd">Yes</span>, then restart when it finishes. The blocks on auto-installed suggested apps stay in place.</p>
+        <p style="margin:0">To fully undo everything, you can also use <b>System Restore</b> and choose <code>Before_Deep_Optimization</code>.</p>
+      </div>
+      <div>
+        <button class="btn btn-secondary" id="btn-restore" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download Restore_Windows_Defaults.bat
+        </button>
+        <div class="meta">Use only if needed. It is not required after optimization.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <p class="sub">For staff, partners and field engineers.</p>
+      <details class="faq"><summary>Will I lose any files or settings I care about?</summary><div class="ans">No. Only Windows temporary and cache folders are cleaned, and only through a fixed list of allowed paths. Personal folders, browser data, installed programs, saved Wi-Fi networks, static IP addresses and device drivers are not touched. A System Restore point is also created first.</div></details>
+      <details class="faq"><summary>Why does Windows Search feel slower afterwards?</summary><div class="ans">Search indexing (WSearch) is turned off because it constantly reads the disk, which is the main cause of slowness on low-end and HDD laptops. Start-menu app search still works. Searching inside files and in Outlook is slower. If you need fast Outlook search, run <b>Restore_Windows_Defaults.bat</b>.</div></details>
+      <details class="faq"><summary>Why is a restart required?</summary><div class="ans">Visual-effect settings, the Winsock reset, repaired system files and any scheduled disk check only take full effect after a restart.</div></details>
+      <details class="faq"><summary>My laptop has an HDD. What does the report mean?</summary><div class="ans">A mechanical hard drive (HDD) is usually the biggest bottleneck on Windows 10/11. The optimizer reduces disk load, but replacing the HDD with an SSD gives the largest speed improvement. The report flags this clearly so IT can plan an upgrade.</div></details>
+      <details class="faq"><summary>Can I run it more than once?</summary><div class="ans">Yes. Running it again is safe. Each run creates a fresh restore point and a new report. A monthly run is a good routine for field laptops.</div></details>
+      <details class="faq"><summary>Where are the logs?</summary><div class="ans">The report is saved to the Desktop as <code>Laptop_Diagnostic_Report.txt</code>. A copy, along with the step log, is kept in <code>C:\ProgramData\DeepLaptopOptimizer</code>.</div></details>
+      <details class="faq"><summary>For IT: can I read the script before running it?</summary><div class="ans">Yes. The complete source of both scripts is shown below. Both files are generated in the browser from this page, with no server or external downloads.</div></details>
+    </div>
+  </section>
+
+  <section class="alt" id="source">
+    <div class="wrap">
+      <h2>Script source (for IT review)</h2>
+      <p class="sub">Exactly what is downloaded. Read-only view.</p>
+      <div class="src-tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-src="bat-optimizer">Deep_Laptop_Optimizer.bat</button>
+        <button class="tab" role="tab" aria-selected="false" data-src="bat-restore">Restore_Windows_Defaults.bat</button>
+      </div>
+      <pre class="src" id="src-view" tabindex="0" aria-label="Script source"></pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Field IT Support Portal &middot; Deep Laptop Optimizer v<span class="ver"></span></span>
+    <span>Supported: Windows 10 (1809+) and Windows 11 &middot; Requires administrator approval</span>
+  </div>
+</footer>
+
+<!-- ======================================================================
+     BATCH SOURCE: Deep_Laptop_Optimizer.bat  (ASCII only, CRLF applied on download)
+     ====================================================================== -->
+<script type="text/plain" id="bat-optimizer">@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+rem ==========================================================================
+rem  Deep Laptop Optimizer v1.0 - Field IT Support
+rem  Fully automatic, data-safe optimization and repair for Windows 10/11.
+rem  Never touches: user folders, browser data, installed software,
+rem  USB/Serial/COM drivers, Wi-Fi profiles or static IP settings.
+rem ==========================================================================
+set "SELF=%~f0"
+set "PSH=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
+
+rem ---- Automatic UAC elevation ---------------------------------------------
+fltmc >nul 2>&1
+if errorlevel 1 goto :ELEVATE
+goto :MAIN
+
+:ELEVATE
+echo.
+echo  Requesting Administrator permission - please click "Yes" on the Windows prompt...
+call :PS Handoff
+"%PSH%" -NoProfile -ExecutionPolicy Bypass -Command "try { Start-Process -FilePath $env:SELF -Verb RunAs -ErrorAction Stop } catch { exit 1 }"
+if errorlevel 1 goto :NOADMIN
+exit /b 0
+
+:NOADMIN
+echo.
+echo  Administrator permission was not granted, so nothing was changed.
+echo  Please run the file again and click "Yes" on the Windows prompt.
+echo.
+pause
+exit /b 1
+
+rem ---- Main routine (runs elevated) ----------------------------------------
+:MAIN
+title Deep Laptop Optimizer - running, please do not close this window
+color 1F
+set "DLO_DIR=%ProgramData%\DeepLaptopOptimizer"
+if not exist "%DLO_DIR%" mkdir "%DLO_DIR%" >nul 2>&1
+set "DLO_LOG=%DLO_DIR%\steps.log"
+> "%DLO_LOG%" echo Deep Laptop Optimizer v1.0 - run started %DATE% %TIME%
+echo.
+echo  ==========================================================================
+echo     DEEP LAPTOP OPTIMIZER v1.0  -  Automatic optimization and repair
+echo  ==========================================================================
+echo     Your files, browser data, software and USB/COM drivers are NOT touched.
+echo     This takes about 5-10 minutes - longer on older hard drives.
+echo     Keep the charger connected and do not close this window.
+echo  ==========================================================================
+
+call :BANNER "STEP 1 of 10 - Collecting system information"
+call :PS Init
+
+call :BANNER "STEP 2 of 10 - Creating System Restore point Before_Deep_Optimization"
+call :PS RestorePoint
+
+call :BANNER "STEP 3 of 10 - Disabling disk-heavy services, telemetry and bloatware"
+call :PS Services
+
+call :BANNER "STEP 4 of 10 - Battery-safe power plan, visual effects and virtual memory"
+call :PS PowerUI
+
+call :BANNER "STEP 5 of 10 - Deep safe cleanup - this can take several minutes"
+call :PS Cleanup
+
+call :BANNER "STEP 6 of 10 - Refreshing network stack - Wi-Fi profiles are kept"
+ipconfig /flushdns >nul 2>&1
+>> "%DLO_LOG%" echo [%TIME:~0,8%] [OK] DNS resolver cache flushed
+echo    DNS cache flushed.
+netsh winsock reset >nul 2>&1
+>> "%DLO_LOG%" echo [%TIME:~0,8%] [OK] Winsock catalog reset - saved Wi-Fi and static IP settings untouched
+echo    Winsock reset completed - takes effect after restart.
+
+call :BANNER "STEP 7 of 10 - Repairing Windows image with DISM - please wait"
+"%SystemRoot%\System32\Dism.exe" /Online /Cleanup-Image /RestoreHealth
+set "RC=%ERRORLEVEL%"
+set "LVL=OK"
+if not "%RC%"=="0" set "LVL=WARN"
+>> "%DLO_LOG%" echo [%TIME:~0,8%] [%LVL%] DISM RestoreHealth finished - exit code %RC%
+
+call :BANNER "STEP 8 of 10 - Verifying protected system files with SFC - please wait"
+"%SystemRoot%\System32\sfc.exe" /scannow
+set "RC=%ERRORLEVEL%"
+set "LVL=OK"
+if not "%RC%"=="0" set "LVL=WARN"
+>> "%DLO_LOG%" echo [%TIME:~0,8%] [%LVL%] SFC scannow finished - exit code %RC%
+
+call :BANNER "STEP 9 of 10 - Checking drive health"
+call :PS DiskCheck
+
+call :BANNER "STEP 10 of 10 - Writing diagnostic report to your Desktop"
+call :PS Report
+
+>> "%DLO_LOG%" echo Run finished %DATE% %TIME%
+title Deep Laptop Optimizer - COMPLETE
+color 2F
+echo.
+echo.
+echo  ##########################################################################
+echo  ##                                                                      ##
+echo  ##        DEEP OPTIMIZATION ^& REPAIR COMPLETE!                          ##
+echo  ##                                                                      ##
+echo  ##        Please close this window and RESTART your laptop now.         ##
+echo  ##                                                                      ##
+echo  ##        Report saved to Desktop: Laptop_Diagnostic_Report.txt         ##
+echo  ##                                                                      ##
+echo  ##########################################################################
+echo.
+pause
+exit /b 0
+
+rem ---- Helpers -------------------------------------------------------------
+:BANNER
+echo.
+echo  --------------------------------------------------------------------------
+echo   %~1
+echo  --------------------------------------------------------------------------
+exit /b 0
+
+:PS
+set "DLO_STEP=%~1"
+"%PSH%" -NoProfile -ExecutionPolicy Bypass -Command "$t=[IO.File]::ReadAllText($env:SELF); $m='###'+'PSLIB'+'###'; $i=$t.IndexOf($m); if($i -lt 0){exit 9}; Invoke-Expression $t.Substring($i+$m.Length)"
+exit /b 0
+
+rem ==========================================================================
+rem  Embedded PowerShell library - read by :PS above, never run by cmd.
+rem ==========================================================================
+###PSLIB###
+$ErrorActionPreference = 'Continue'
+$ProgressPreference = 'SilentlyContinue'
+$PublicDir = $env:PUBLIC
+if (-not $PublicDir) { $PublicDir = Join-Path $env:SystemDrive 'Users\Public' }
+$DloDir = Join-Path $env:ProgramData 'DeepLaptopOptimizer'
+$LogFile = $env:DLO_LOG
+if (-not $LogFile) { $LogFile = Join-Path $DloDir 'steps.log' }
+$HandoffFile = Join-Path $PublicDir 'DLO_handoff.json'
+$SessionFile = Join-Path $DloDir 'session.json'
+$BaselineFile = Join-Path $DloDir 'baseline.json'
+$ChkFlag = Join-Path $DloDir 'chkdsk_scheduled.flag'
+
+function Write-Step([string]$Message, [string]$Level = 'OK') {
+    $line = '[{0}] [{1}] {2}' -f (Get-Date -Format 'HH:mm:ss'), $Level, $Message
+    try { Add-Content -LiteralPath $LogFile -Value $line -Encoding UTF8 } catch {}
+    $color = 'Gray'
+    if ($Level -eq 'OK') { $color = 'Green' } elseif ($Level -eq 'WARN') { $color = 'Yellow' } elseif ($Level -eq 'FAIL') { $color = 'Red' }
+    Write-Host ('   ' + $line) -ForegroundColor $color
+}
+
+function Ensure-Key([string]$Path) {
+    if (Test-Path -LiteralPath $Path) { return }
+    $parent = Split-Path -Path $Path -Parent
+    if ($parent -and -not (Test-Path -LiteralPath $parent)) { Ensure-Key $parent }
+    New-Item -Path $Path -ErrorAction Stop | Out-Null
+}
+
+function Set-Reg([string]$Path, [string]$Name, $Value, [string]$Type = 'DWord') {
+    try {
+        Ensure-Key $Path
+        New-ItemProperty -LiteralPath $Path -Name $Name -Value $Value -PropertyType $Type -Force -ErrorAction Stop | Out-Null
+        return $true
+    } catch { return $false }
+}
+
+function Get-Session {
+    if (Test-Path -LiteralPath $SessionFile) {
+        try { return (Get-Content -LiteralPath $SessionFile -Raw | ConvertFrom-Json) } catch {}
+    }
+    return $null
+}
+
+function Get-UserRoot {
+    $s = Get-Session
+    if ($s -and $s.Sid) {
+        $p = 'Registry::HKEY_USERS\' + $s.Sid
+        if (Test-Path -LiteralPath $p) { return $p }
+    }
+    return 'HKCU:'
+}
+
+function Get-FreeC {
+    try { return [double](Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'").FreeSpace } catch { return 0 }
+}
+
+function Remove-Contents([string]$Dir) {
+    $items = @(Get-ChildItem -LiteralPath $Dir -Force -ErrorAction SilentlyContinue)
+    foreach ($i in $items) {
+        try {
+            if ($i.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+                # Junction or symlink: remove the link only, never follow it.
+                if ($i.PSIsContainer) { [IO.Directory]::Delete($i.FullName) } else { [IO.File]::Delete($i.FullName) }
+            } elseif ($i.PSIsContainer) {
+                Remove-Contents $i.FullName
+                [IO.Directory]::Delete($i.FullName)
+            } else {
+                $i.Attributes = [IO.FileAttributes]::Normal
+                [IO.File]::Delete($i.FullName)
+            }
+        } catch {}
+    }
+}
+
+function Clear-SafeFolder([string]$Path) {
+    # Hard allowlist: only Windows temp/cache folders can ever be cleaned.
+    if ([string]::IsNullOrWhiteSpace($Path)) { return $false }
+    $p = $Path.Trim().TrimEnd('\')
+    $win = $env:SystemRoot.TrimEnd('\')
+    $allowed = ($p -ieq "$win\Temp") -or ($p -ieq "$win\Prefetch") -or
+               ($p -ieq "$win\SoftwareDistribution\Download") -or
+               ($p -match '^[A-Za-z]:\\Users\\[^\\]+\\AppData\\Local\\Temp(\\\d+)?$')
+    if (-not $allowed) { Write-Step "Skipped non-allowlisted path: $p" 'INFO'; return $false }
+    if (-not (Test-Path -LiteralPath $p)) { return $false }
+    Remove-Contents $p
+    return $true
+}
+
+function Step-Handoff {
+    # Runs NON-elevated: remember who launched the tool so the elevated run
+    # writes the report to the right Desktop and tunes the right user profile.
+    try {
+        $o = [ordered]@{
+            Desktop = [Environment]::GetFolderPath('Desktop')
+            Temp    = [IO.Path]::GetTempPath()
+            Sid     = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+            User    = $env:USERNAME
+            Ticks   = [DateTime]::UtcNow.Ticks
+        }
+        $o | ConvertTo-Json | Set-Content -LiteralPath $HandoffFile -Encoding UTF8
+    } catch {}
+    try { Unblock-File -LiteralPath $env:SELF -ErrorAction SilentlyContinue } catch {}
+}
+
+function Step-Session {
+    if (-not (Test-Path -LiteralPath $DloDir)) { New-Item -ItemType Directory -Path $DloDir -Force | Out-Null }
+    $s = $null
+    if (Test-Path -LiteralPath $HandoffFile) {
+        try {
+            $h = Get-Content -LiteralPath $HandoffFile -Raw | ConvertFrom-Json
+            $ageMin = ([DateTime]::UtcNow.Ticks - [int64]$h.Ticks) / 600000000
+            if ($ageMin -ge 0 -and $ageMin -lt 30) { $s = $h }
+        } catch {}
+        Remove-Item -LiteralPath $HandoffFile -Force -ErrorAction SilentlyContinue
+    }
+    if (-not $s) {
+        $s = [pscustomobject]@{
+            Desktop = [Environment]::GetFolderPath('Desktop')
+            Temp    = [IO.Path]::GetTempPath()
+            Sid     = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+            User    = $env:USERNAME
+            Ticks   = [DateTime]::UtcNow.Ticks
+        }
+    }
+    $s | ConvertTo-Json | Set-Content -LiteralPath $SessionFile -Encoding UTF8
+    return $s
+}
+
+function Get-DriveInfo {
+    $r = [ordered]@{ Type = 'Unknown'; Model = ''; SizeGB = 0; Health = '' }
+    try {
+        $num = (Get-Partition -DriveLetter C -ErrorAction Stop).DiskNumber
+        $pd = Get-PhysicalDisk -ErrorAction Stop | Where-Object { $_.DeviceId -eq [string]$num } | Select-Object -First 1
+        if ($pd) {
+            $r.Model = ([string]$pd.FriendlyName).Trim()
+            $r.SizeGB = [math]::Round($pd.Size / 1GB, 0)
+            $r.Health = [string]$pd.HealthStatus
+            $media = [string]$pd.MediaType
+            $bus = [string]$pd.BusType
+            if ($bus -eq 'NVMe') { $r.Type = 'SSD (NVMe)' }
+            elseif ($media -eq 'SSD') { $r.Type = 'SSD' }
+            elseif ($media -eq 'HDD') { $r.Type = 'HDD' }
+            else {
+                $m = Get-CimInstance -Namespace 'root\Microsoft\Windows\Storage' -ClassName MSFT_PhysicalDisk -ErrorAction SilentlyContinue |
+                     Where-Object { $_.DeviceId -eq [string]$num } | Select-Object -First 1
+                if ($m -and $m.SpindleSpeed -eq 0) { $r.Type = 'SSD' }
+                elseif ($m -and $m.SpindleSpeed -gt 0 -and $m.SpindleSpeed -lt 100000) { $r.Type = 'HDD' }
+            }
+        }
+    } catch {}
+    return $r
+}
+
+function Get-BatteryInfo {
+    $r = [ordered]@{ Present = $false; Text = 'No battery detected (desktop PC, or battery not reported by firmware)'; WearPct = $null }
+    try {
+        if (-not (Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue)) { return $r }
+        $r.Present = $true
+        $r.Text = 'Battery present, but detailed health data is not available on this model'
+        $xmlPath = Join-Path $DloDir 'battery-report.xml'
+        & powercfg.exe /batteryreport /xml /output "$xmlPath" 2>$null | Out-Null
+        if (Test-Path -LiteralPath $xmlPath) {
+            [xml]$x = Get-Content -LiteralPath $xmlPath -Raw
+            $texts = @(); $maxWear = $null
+            foreach ($b in @($x.BatteryReport.Batteries.Battery)) {
+                if (-not $b) { continue }
+                $design = [double]$b.DesignCapacity
+                $full = [double]$b.FullChargeCapacity
+                if ($design -le 0) { continue }
+                $health = [math]::Round(($full / $design) * 100, 0)
+                $wear = [math]::Max(0, 100 - $health)
+                if ($null -eq $maxWear -or $wear -gt $maxWear) { $maxWear = $wear }
+                $status = 'GOOD'
+                if ($health -lt 60) { $status = 'POOR - replacement recommended' } elseif ($health -lt 80) { $status = 'FAIR - reduced runtime' }
+                $cyc = [string]$b.CycleCount
+                if (-not $cyc) { $cyc = 'n/a' }
+                $texts += ('Health {0}% (wear {1}%) - design {2:N0} mWh, full charge {3:N0} mWh, cycles {4} - {5}' -f $health, $wear, $design, $full, $cyc, $status)
+            }
+            if ($texts.Count -gt 0) { $r.Text = ($texts -join ' | '); $r.WearPct = $maxWear }
+        }
+    } catch {}
+    return $r
+}
+
+function Get-TopProcesses {
+    $ram = @(Get-Process -ErrorAction SilentlyContinue | Sort-Object WorkingSet64 -Descending | Select-Object -First 10 |
+        ForEach-Object { [pscustomobject]@{ Name = $_.ProcessName; MB = [math]::Round($_.WorkingSet64 / 1MB, 0) } })
+    $cpu = @()
+    try {
+        $lp = [int](Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors
+        if ($lp -lt 1) { $lp = 1 }
+        $a = @(Get-CimInstance Win32_PerfRawData_PerfProc_Process -ErrorAction Stop | Where-Object { $_.IDProcess -ne 0 })
+        Start-Sleep -Seconds 3
+        $b = @(Get-CimInstance Win32_PerfRawData_PerfProc_Process -ErrorAction Stop | Where-Object { $_.IDProcess -ne 0 })
+        $map = @{}
+        foreach ($p in $a) { $map[[string]$p.IDProcess] = $p }
+        $rows = foreach ($p in $b) {
+            $o = $map[[string]$p.IDProcess]
+            if (-not $o) { continue }
+            $dt = [double]$p.Timestamp_Sys100NS - [double]$o.Timestamp_Sys100NS
+            if ($dt -le 0) { continue }
+            $pct = ([double]$p.PercentProcessorTime - [double]$o.PercentProcessorTime) / $dt * 100 / $lp
+            [pscustomobject]@{ Name = ($p.Name -replace '#\d+$', ''); Pct = [math]::Round([math]::Max(0, $pct), 1); MB = [math]::Round([double]$p.WorkingSetPrivate / 1MB, 0) }
+        }
+        $cpu = @($rows | Sort-Object Pct -Descending | Select-Object -First 10)
+    } catch {}
+    return [pscustomobject]@{ Ram = $ram; Cpu = $cpu }
+}
+
+function Step-Init {
+    $s = Step-Session
+    Write-Step ('Running for user: ' + $s.User)
+    $cs = Get-CimInstance Win32_ComputerSystem
+    $os = Get-CimInstance Win32_OperatingSystem
+    $cpu = @(Get-CimInstance Win32_Processor)[0]
+    $bios = Get-CimInstance Win32_BIOS
+    $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+    $rel = $cv.DisplayVersion
+    if (-not $rel) { $rel = $cv.ReleaseId }
+    $disk = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
+    Write-Host '   Measuring drive, battery and running processes...'
+    $top = Get-TopProcesses
+    $base = [ordered]@{
+        Computer     = $env:COMPUTERNAME
+        Manufacturer = ([string]$cs.Manufacturer).Trim()
+        Model        = ([string]$cs.Model).Trim()
+        Serial       = ([string]$bios.SerialNumber).Trim()
+        OS           = ([string]$os.Caption).Trim()
+        OSVersion    = ('{0} (Build {1}.{2})' -f $rel, $cv.CurrentBuild, $cv.UBR)
+        CPU          = ([string]$cpu.Name).Trim()
+        Cores        = $cpu.NumberOfCores
+        Threads      = $cpu.NumberOfLogicalProcessors
+        RamTotalGB   = [math]::Round([double]$cs.TotalPhysicalMemory / 1GB, 1)
+        RamFreeGB    = [math]::Round([double]$os.FreePhysicalMemory * 1KB / 1GB, 1)
+        UptimeDays   = [math]::Round(((Get-Date) - $os.LastBootUpTime).TotalDays, 1)
+        CSizeGB      = [math]::Round([double]$disk.Size / 1GB, 1)
+        FreeBefore   = [double]$disk.FreeSpace
+        Drive        = Get-DriveInfo
+        Battery      = Get-BatteryInfo
+        TopRam       = $top.Ram
+        TopCpu       = $top.Cpu
+        Started      = (Get-Date).ToString('dd-MMM-yyyy HH:mm')
+    }
+    $base | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $BaselineFile -Encoding UTF8
+    Write-Step ('Snapshot: {0} {1} | {2} GB RAM | C: drive {3}' -f $base.Manufacturer, $base.Model, $base.RamTotalGB, $base.Drive.Type)
+}
+
+function Step-RestorePoint {
+    $key = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore'
+    $old = $null
+    try { $old = (Get-ItemProperty -LiteralPath $key -Name 'SystemRestorePointCreationFrequency' -ErrorAction Stop).SystemRestorePointCreationFrequency } catch {}
+    try {
+        # Allow a new restore point even if one was created in the last 24 hours.
+        Set-Reg $key 'SystemRestorePointCreationFrequency' 0 | Out-Null
+        Enable-ComputerRestore -Drive 'C:\' -ErrorAction Stop
+        Write-Step 'System Restore is enabled on C:'
+        Checkpoint-Computer -Description 'Before_Deep_Optimization' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop
+        Write-Step 'Restore point "Before_Deep_Optimization" created'
+    } catch {
+        Write-Step ('Restore point could not be created: ' + $_.Exception.Message) 'WARN'
+    } finally {
+        if ($null -eq $old) { Remove-ItemProperty -LiteralPath $key -Name 'SystemRestorePointCreationFrequency' -ErrorAction SilentlyContinue }
+        else { Set-Reg $key 'SystemRestorePointCreationFrequency' $old | Out-Null }
+    }
+}
+
+function Step-Services {
+    foreach ($n in @('SysMain', 'WSearch', 'DiagTrack', 'dmwappushservice', 'MapsBroker')) {
+        $svc = Get-Service -Name $n -ErrorAction SilentlyContinue
+        if (-not $svc) { Write-Step "$n service not present on this PC - skipped" 'INFO'; continue }
+        Write-Host "   Stopping $n ..."
+        Stop-Service -Name $n -Force -ErrorAction SilentlyContinue
+        & sc.exe config $n start= disabled | Out-Null
+        if ($LASTEXITCODE -eq 0) { Write-Step ("$n stopped and disabled - " + $svc.DisplayName) }
+        else { Write-Step "$n could not be disabled (sc exit code $LASTEXITCODE)" 'WARN' }
+    }
+
+    # Consumer features / auto-installed suggested apps
+    $ok = Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent' 'DisableWindowsConsumerFeatures' 1
+    $u = Get-UserRoot
+    $cdm = "$u\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager"
+    foreach ($v in @('SilentInstalledAppsEnabled', 'PreInstalledAppsEnabled', 'PreInstalledAppsEverEnabled', 'OemPreInstalledAppsEnabled',
+                     'SystemPaneSuggestionsEnabled', 'SoftLandingEnabled', 'SubscribedContent-338388Enabled',
+                     'SubscribedContent-338389Enabled', 'SubscribedContent-353698Enabled')) {
+        if (-not (Set-Reg $cdm $v 0)) { $ok = $false }
+    }
+    if ($ok) { Write-Step 'Windows consumer features and auto-installing suggested apps disabled' }
+    else { Write-Step 'Some consumer-feature settings could not be written' 'WARN' }
+
+    # Background UWP / Store apps (per user, fully reversible)
+    $a = Set-Reg "$u\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" 'GlobalUserDisabled' 1
+    $b = Set-Reg "$u\Software\Microsoft\Windows\CurrentVersion\Search" 'BackgroundAppGlobalToggle' 0
+    if ($a -and $b) { Write-Step 'Background Store (UWP) apps disabled' } else { Write-Step 'Background app setting could not be fully applied' 'WARN' }
+}
+
+function Step-PowerUI {
+    $bal = '381b4222-f694-41f0-9685-ff5bb260df2e'
+    & powercfg.exe /setactive $bal 2>$null | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        # Balanced plan was removed by the OEM - restore it with its original GUID.
+        & powercfg.exe /duplicatescheme $bal $bal 2>$null | Out-Null
+        & powercfg.exe /setactive $bal 2>$null | Out-Null
+    }
+    foreach ($mode in @('/setacvalueindex', '/setdcvalueindex')) {
+        & powercfg.exe $mode $bal SUB_PROCESSOR PROCTHROTTLEMIN 5 2>$null | Out-Null
+        & powercfg.exe $mode $bal SUB_PROCESSOR PROCTHROTTLEMAX 100 2>$null | Out-Null
+    }
+    & powercfg.exe /setactive $bal 2>$null | Out-Null
+    $active = (& powercfg.exe /getactivescheme) -join ' '
+    if ($active -match $bal) { Write-Step 'Balanced power plan active - processor min 5% / max 100% on battery and AC' }
+    else { Write-Step 'Balanced power plan could not be activated (may be locked by company policy)' 'WARN' }
+
+    # Visual effects: best performance, but keep smooth fonts and thumbnails.
+    $u = Get-UserRoot
+    $ok = $true
+    $ok = (Set-Reg "$u\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects" 'VisualFXSetting' 3) -and $ok
+    $ok = (Set-Reg "$u\Control Panel\Desktop" 'UserPreferencesMask' ([byte[]](0x90, 0x12, 0x03, 0x80, 0x10, 0x00, 0x00, 0x00)) 'Binary') -and $ok
+    $ok = (Set-Reg "$u\Control Panel\Desktop" 'DragFullWindows' '0' 'String') -and $ok
+    $ok = (Set-Reg "$u\Control Panel\Desktop" 'FontSmoothing' '2' 'String') -and $ok
+    $ok = (Set-Reg "$u\Control Panel\Desktop" 'FontSmoothingType' 2) -and $ok
+    $ok = (Set-Reg "$u\Control Panel\Desktop\WindowMetrics" 'MinAnimate' '0' 'String') -and $ok
+    $adv = "$u\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    $ok = (Set-Reg $adv 'TaskbarAnimations' 0) -and $ok
+    $ok = (Set-Reg $adv 'ListviewAlphaSelect' 0) -and $ok
+    $ok = (Set-Reg $adv 'ListviewShadow' 0) -and $ok
+    $ok = (Set-Reg $adv 'IconsOnly' 0) -and $ok
+    $ok = (Set-Reg "$u\Software\Microsoft\Windows\DWM" 'EnableAeroPeek' 0) -and $ok
+    $ok = (Set-Reg "$u\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" 'EnableTransparency' 0) -and $ok
+    if ($ok) { Write-Step 'Visual effects set to best performance - smooth fonts (ClearType) and thumbnails kept' }
+    else { Write-Step 'Some visual-effect settings could not be written' 'WARN' }
+
+    # Virtual memory: system-managed paging file handles low-RAM spikes best.
+    try {
+        $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction Stop
+        if (-not $cs.AutomaticManagedPagefile) {
+            $cs | Set-CimInstance -Property @{ AutomaticManagedPagefile = $true } -ErrorAction Stop
+            Write-Step 'Paging file was manually limited - switched to system-managed size'
+        } else {
+            Write-Step 'Paging file verified - system-managed size is active'
+        }
+    } catch { Write-Step ('Paging file could not be configured: ' + $_.Exception.Message) 'WARN' }
+}
+
+function Step-Cleanup {
+    $s = Get-Session
+    $win = $env:SystemRoot
+    $freeBefore = Get-FreeC
+
+    $targets = @()
+    if ($s -and $s.Temp) { $targets += [string]$s.Temp }
+    $targets += [string]$env:TEMP
+    $targets += "$win\Temp"
+    $targets += "$win\Prefetch"
+    $seen = @{}
+    foreach ($t in $targets) {
+        if ([string]::IsNullOrWhiteSpace($t)) { continue }
+        $k = $t.TrimEnd('\').ToLowerInvariant()
+        if ($seen.ContainsKey($k)) { continue }
+        $seen[$k] = $true
+        Write-Host "   Cleaning $t ..."
+        if (Clear-SafeFolder $t) { Write-Step "Cleaned: $($t.TrimEnd('\'))" }
+    }
+
+    Write-Host '   Clearing Windows Update download cache...'
+    foreach ($n in @('wuauserv', 'bits')) { Stop-Service -Name $n -Force -ErrorAction SilentlyContinue }
+    if (Clear-SafeFolder "$win\SoftwareDistribution\Download") { Write-Step 'Windows Update download cache cleared' }
+    foreach ($n in @('bits', 'wuauserv')) { Start-Service -Name $n -ErrorAction SilentlyContinue }
+
+    if (Get-Command Delete-DeliveryOptimizationCache -ErrorAction SilentlyContinue) {
+        try { Delete-DeliveryOptimizationCache -Force -ErrorAction Stop | Out-Null; Write-Step 'Delivery Optimization cache cleared' }
+        catch { Write-Step 'Delivery Optimization cache could not be cleared' 'WARN' }
+    }
+
+    # Silent Disk Cleanup with an explicit allowlist of SAFE categories only.
+    # Deliberately excluded: Downloads folder, Recycle Bin, browser caches,
+    # Device Driver Packages (keeps old USB/COM driver versions),
+    # Previous Windows installations, Windows ESD files and language packs.
+    $vc = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches'
+    $flag = 'StateFlags0777'
+    $safe = @('Active Setup Temp Folders', 'D3D Shader Cache', 'Delivery Optimization Files', 'Diagnostic Data Viewer database files',
+              'Old ChkDsk Files', 'Setup Log Files', 'System error memory dump files', 'System error minidump files',
+              'Temporary Files', 'Temporary Setup Files', 'Thumbnail Cache', 'Update Cleanup', 'Upgrade Discarded Files',
+              'Windows Error Reporting Files', 'Windows Upgrade Log Files')
+    try {
+        Get-ChildItem -LiteralPath $vc -ErrorAction Stop | ForEach-Object {
+            Remove-ItemProperty -LiteralPath $_.PSPath -Name $flag -ErrorAction SilentlyContinue
+        }
+        $count = 0
+        foreach ($h in $safe) {
+            $k = Join-Path $vc $h
+            if (Test-Path -LiteralPath $k) {
+                New-ItemProperty -LiteralPath $k -Name $flag -Value 2 -PropertyType DWord -Force | Out-Null
+                $count++
+            }
+        }
+        Write-Host "   Running Windows Disk Cleanup ($count safe categories) - please wait..."
+        $p = Start-Process -FilePath "$win\System32\cleanmgr.exe" -ArgumentList '/sagerun:777' -WindowStyle Minimized -PassThru -ErrorAction Stop
+        $done = $p.WaitForExit(1800000)
+        if ($done) { Write-Step "Disk Cleanup completed ($count safe categories: logs, thumbnails, error reports, old update files)" }
+        else { Write-Step 'Disk Cleanup still running after 30 minutes - left to finish in background' 'WARN' }
+        Get-ChildItem -LiteralPath $vc -ErrorAction SilentlyContinue | ForEach-Object {
+            Remove-ItemProperty -LiteralPath $_.PSPath -Name $flag -ErrorAction SilentlyContinue
+        }
+    } catch { Write-Step ('Disk Cleanup could not run: ' + $_.Exception.Message) 'WARN' }
+
+    $freed = (Get-FreeC) - $freeBefore
+    if ($freed -lt 0) { $freed = 0 }
+    Write-Step ('Cleanup stage recovered approx. {0:N0} MB of disk space' -f ($freed / 1MB))
+}
+
+function Step-DiskCheck {
+    Remove-Item -LiteralPath $ChkFlag -Force -ErrorAction SilentlyContinue
+    $needFix = $false
+    $scanText = 'not available'
+    try {
+        Write-Host '   Running online file system scan on C: (read-only)...'
+        $scan = Repair-Volume -DriveLetter C -Scan -ErrorAction Stop
+        $scanText = [string]$scan
+        if ($scanText -ne 'NoErrorsFound') { $needFix = $true }
+    } catch { $scanText = 'scan unavailable: ' + $_.Exception.Message }
+    $dirtyText = (& fsutil.exe dirty query C: 2>$null) -join ' '
+    if ($dirtyText -match 'is Dirty') { $needFix = $true }
+    if ($needFix) {
+        & cmd.exe /c 'echo Y| chkdsk C: /f' | Out-Null
+        New-Item -ItemType File -Path $ChkFlag -Force | Out-Null
+        Write-Step "File system issues detected ($scanText) - chkdsk C: /f scheduled for next restart" 'WARN'
+    } else {
+        Write-Step "Drive C: file system healthy ($scanText) - no chkdsk needed"
+    }
+}
+
+function Step-Report {
+    $s = Get-Session
+    $b = $null
+    if (Test-Path -LiteralPath $BaselineFile) { try { $b = Get-Content -LiteralPath $BaselineFile -Raw | ConvertFrom-Json } catch {} }
+    $os = Get-CimInstance Win32_OperatingSystem
+    $disk = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
+    $R = New-Object System.Collections.Generic.List[string]
+    $recs = New-Object System.Collections.Generic.List[string]
+    $eq = '=' * 76
+    $dash = '-' * 76
+
+    $R.Add($eq)
+    $R.Add('  LAPTOP DIAGNOSTIC REPORT  -  Deep Laptop Optimizer v1.0')
+    $R.Add($eq)
+    $R.Add(('Generated        : {0}' -f (Get-Date -Format 'dd-MMM-yyyy HH:mm')))
+    $R.Add(('Computer name    : {0}' -f $env:COMPUTERNAME))
+    if ($s) { $R.Add(('Optimized for    : {0}' -f $s.User)) }
+    $R.Add('')
+
+    if ($b) {
+        $R.Add('[1] SYSTEM'); $R.Add($dash)
+        $R.Add(('Computer model   : {0} {1}' -f $b.Manufacturer, $b.Model))
+        if ($b.Serial) { $R.Add(('Serial number    : {0}' -f $b.Serial)) }
+        $R.Add(('OS version       : {0} - {1}' -f $b.OS, $b.OSVersion))
+        $R.Add(('CPU              : {0} ({1} cores / {2} threads)' -f $b.CPU, $b.Cores, $b.Threads))
+        $R.Add(('Total RAM        : {0} GB' -f $b.RamTotalGB))
+        $R.Add(('Available RAM    : {0} GB before optimization, {1} GB now' -f $b.RamFreeGB, [math]::Round([double]$os.FreePhysicalMemory * 1KB / 1GB, 1)))
+        $R.Add(('Uptime at start  : {0} days since last restart' -f $b.UptimeDays))
+        $R.Add('')
+
+        $R.Add('[2] STORAGE'); $R.Add($dash)
+        $R.Add(('Drive type (C:)  : {0}' -f $b.Drive.Type))
+        if ($b.Drive.Model) { $R.Add(('Drive model      : {0} ({1} GB, health: {2})' -f $b.Drive.Model, $b.Drive.SizeGB, $b.Drive.Health)) }
+        $freeNow = [double]$disk.FreeSpace
+        $pctFree = 0
+        if ([double]$disk.Size -gt 0) { $pctFree = [math]::Round($freeNow / [double]$disk.Size * 100, 0) }
+        $R.Add(('Free space C:    : {0:N1} GB of {1:N1} GB ({2}% free)' -f ($freeNow / 1GB), ([double]$disk.Size / 1GB), $pctFree))
+        $rec = $freeNow - [double]$b.FreeBefore
+        if ($rec -lt 0) { $rec = 0 }
+        $R.Add(('Space recovered  : approx. {0:N0} MB' -f ($rec / 1MB)))
+        if ($b.Drive.Type -eq 'HDD') {
+            $R.Add('')
+            $R.Add('  *** NOTE: This laptop uses a mechanical HARD DISK DRIVE (HDD). ***')
+            $R.Add('  *** The HDD is the main performance bottleneck on Windows 10/11.  ***')
+            $R.Add('  *** Upgrading to an SSD will give the biggest speed improvement.  ***')
+            $recs.Add('Replace the HDD with an SSD (SATA or NVMe) - this is the single biggest speed upgrade.')
+        }
+        if ($pctFree -lt 15) { $recs.Add('Free space on C: is low (under 15%). Move large files to OneDrive / external storage.') }
+        if ($b.Drive.Health -and $b.Drive.Health -ne 'Healthy') { $recs.Add(('Drive reports health "{0}" - back up data and contact IT.' -f $b.Drive.Health)) }
+        $R.Add('')
+
+        $R.Add('[3] BATTERY'); $R.Add($dash)
+        $R.Add(('Battery health   : {0}' -f $b.Battery.Text))
+        if ($null -ne $b.Battery.WearPct -and [double]$b.Battery.WearPct -ge 40) { $recs.Add('Battery wear is 40% or more - request a battery replacement.') }
+        $R.Add('')
+
+        $R.Add('[4] TOP 10 PROCESSES BY MEMORY (captured before optimization)'); $R.Add($dash)
+        foreach ($p in @($b.TopRam)) { if ($p) { $R.Add(('  {0,-40} {1,8:N0} MB' -f $p.Name, $p.MB)) } }
+        $R.Add('')
+        $R.Add('[5] TOP 10 PROCESSES BY CPU (3-second sample before optimization)'); $R.Add($dash)
+        $cpuRows = @($b.TopCpu | Where-Object { $_ })
+        if ($cpuRows.Count -eq 0) { $R.Add('  CPU sample not available on this system.') }
+        foreach ($p in $cpuRows) { $R.Add(('  {0,-40} {1,6:N1} % CPU {2,8:N0} MB' -f $p.Name, $p.Pct, $p.MB)) }
+        $R.Add('')
+
+        if ([double]$b.RamTotalGB -lt 7.5) { $recs.Add(('Only {0} GB RAM installed - upgrade to at least 8 GB (16 GB recommended for engineering software).' -f $b.RamTotalGB)) }
+        if ([double]$b.UptimeDays -ge 7) { $recs.Add('The laptop had not been restarted for a week or more - restart at least every few days.') }
+    } else {
+        $R.Add('System snapshot was not available for this run.')
+        $R.Add('')
+    }
+
+    if (Test-Path -LiteralPath $ChkFlag) { $recs.Add('A disk check (chkdsk C: /f) is scheduled - restart now and let it finish without interruption.') }
+    $logLines = @()
+    if (Test-Path -LiteralPath $LogFile) { $logLines = @(Get-Content -LiteralPath $LogFile | Where-Object { $_ -match '\[(OK|WARN|FAIL|INFO)\]' }) }
+    if (@($logLines | Where-Object { $_ -match 'DISM|SFC' -and $_ -match '\[WARN\]' }).Count -gt 0) {
+        $recs.Add('DISM or SFC reported a problem - restart, run the optimizer once more, and contact IT if it repeats.')
+    }
+
+    $R.Add('[6] RECOMMENDATIONS'); $R.Add($dash)
+    if ($recs.Count -eq 0) { $R.Add('  No hardware bottleneck detected. Restart the laptop to complete optimization.') }
+    else { $i = 1; foreach ($x in $recs) { $R.Add(('  {0}. {1}' -f $i, $x)); $i++ } }
+    $R.Add('')
+
+    $R.Add('[7] OPTIMIZATIONS COMPLETED'); $R.Add($dash)
+    foreach ($l in $logLines) { $R.Add('  ' + $l) }
+    $R.Add('')
+    $R.Add('[8] SAFETY'); $R.Add($dash)
+    $R.Add('  Not touched: Desktop, Documents, Downloads, Pictures, browser data, installed')
+    $R.Add('  software, USB/Serial/COM drivers, saved Wi-Fi networks and static IP settings.')
+    $R.Add('  Undo: run Restore_Windows_Defaults.bat, or use System Restore and choose the')
+    $R.Add('  restore point "Before_Deep_Optimization".')
+    $R.Add($eq)
+    $R.Add('  >>> Please RESTART the laptop now to complete optimization. <<<')
+    $R.Add($eq)
+
+    $desk = $null
+    if ($s -and $s.Desktop -and (Test-Path -LiteralPath ([string]$s.Desktop))) { $desk = [string]$s.Desktop }
+    else { $desk = Join-Path $PublicDir 'Desktop' }
+    $out = Join-Path $desk 'Laptop_Diagnostic_Report.txt'
+    try {
+        $R | Set-Content -LiteralPath $out -Encoding UTF8 -ErrorAction Stop
+        Write-Step "Diagnostic report saved: $out"
+    } catch { Write-Step ('Could not write report to Desktop: ' + $_.Exception.Message) 'WARN' }
+    try { $R | Set-Content -LiteralPath (Join-Path $DloDir 'Laptop_Diagnostic_Report.txt') -Encoding UTF8 } catch {}
+}
+
+switch ($env:DLO_STEP) {
+    'Handoff'      { Step-Handoff }
+    'Init'         { try { Step-Init } catch { Write-Step ('Snapshot error: ' + $_.Exception.Message) 'WARN' } }
+    'RestorePoint' { try { Step-RestorePoint } catch { Write-Step ('Restore point error: ' + $_.Exception.Message) 'WARN' } }
+    'Services'     { try { Step-Services } catch { Write-Step ('Services error: ' + $_.Exception.Message) 'WARN' } }
+    'PowerUI'      { try { Step-PowerUI } catch { Write-Step ('Power/UI error: ' + $_.Exception.Message) 'WARN' } }
+    'Cleanup'      { try { Step-Cleanup } catch { Write-Step ('Cleanup error: ' + $_.Exception.Message) 'WARN' } }
+    'DiskCheck'    { try { Step-DiskCheck } catch { Write-Step ('Disk check error: ' + $_.Exception.Message) 'WARN' } }
+    'Report'       { try { Step-Report } catch { Write-Step ('Report error: ' + $_.Exception.Message) 'WARN' } }
+}
+exit 0
+</script>
+
+<!-- ======================================================================
+     BATCH SOURCE: Restore_Windows_Defaults.bat
+     ====================================================================== -->
+<script type="text/plain" id="bat-restore">@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+rem ==========================================================================
+rem  Restore Windows Defaults v1.0 - companion to Deep Laptop Optimizer
+rem  Re-enables search indexing, SysMain, telemetry services, animations,
+rem  transparency and background Store apps. Touches no user data.
+rem ==========================================================================
+set "SELF=%~f0"
+set "PSH=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
+
+fltmc >nul 2>&1
+if errorlevel 1 goto :ELEVATE
+goto :MAIN
+
+:ELEVATE
+echo.
+echo  Requesting Administrator permission - please click "Yes" on the Windows prompt...
+call :PS Handoff
+"%PSH%" -NoProfile -ExecutionPolicy Bypass -Command "try { Start-Process -FilePath $env:SELF -Verb RunAs -ErrorAction Stop } catch { exit 1 }"
+if errorlevel 1 goto :NOADMIN
+exit /b 0
+
+:NOADMIN
+echo.
+echo  Administrator permission was not granted, so nothing was changed.
+echo  Please run the file again and click "Yes" on the Windows prompt.
+echo.
+pause
+exit /b 1
+
+:MAIN
+title Restore Windows Defaults - running, please do not close this window
+color 1F
+set "DLO_DIR=%ProgramData%\DeepLaptopOptimizer"
+if not exist "%DLO_DIR%" mkdir "%DLO_DIR%" >nul 2>&1
+set "DLO_LOG=%DLO_DIR%\restore.log"
+> "%DLO_LOG%" echo Restore Windows Defaults v1.0 - run started %DATE% %TIME%
+echo.
+echo  ==========================================================================
+echo     RESTORE WINDOWS DEFAULTS v1.0
+echo  ==========================================================================
+echo     Re-enables indexing, default services, animations and transparency.
+echo     Your files, software and drivers are NOT touched.
+echo  ==========================================================================
+
+call :BANNER "STEP 1 of 3 - Preparing"
+call :PS Session
+
+call :BANNER "STEP 2 of 3 - Restoring default Windows services"
+call :PS Services
+
+call :BANNER "STEP 3 of 3 - Restoring default visual effects and background apps"
+call :PS Visuals
+
+>> "%DLO_LOG%" echo Run finished %DATE% %TIME%
+title Restore Windows Defaults - COMPLETE
+color 2F
+echo.
+echo.
+echo  ##########################################################################
+echo  ##                                                                      ##
+echo  ##        WINDOWS DEFAULTS RESTORED!                                    ##
+echo  ##                                                                      ##
+echo  ##        Please close this window and RESTART your laptop now.         ##
+echo  ##                                                                      ##
+echo  ##########################################################################
+echo.
+pause
+exit /b 0
+
+:BANNER
+echo.
+echo  --------------------------------------------------------------------------
+echo   %~1
+echo  --------------------------------------------------------------------------
+exit /b 0
+
+:PS
+set "DLO_STEP=%~1"
+"%PSH%" -NoProfile -ExecutionPolicy Bypass -Command "$t=[IO.File]::ReadAllText($env:SELF); $m='###'+'PSLIB'+'###'; $i=$t.IndexOf($m); if($i -lt 0){exit 9}; Invoke-Expression $t.Substring($i+$m.Length)"
+exit /b 0
+
+rem ==========================================================================
+rem  Embedded PowerShell library - read by :PS above, never run by cmd.
+rem ==========================================================================
+###PSLIB###
+$ErrorActionPreference = 'Continue'
+$ProgressPreference = 'SilentlyContinue'
+$PublicDir = $env:PUBLIC
+if (-not $PublicDir) { $PublicDir = Join-Path $env:SystemDrive 'Users\Public' }
+$DloDir = Join-Path $env:ProgramData 'DeepLaptopOptimizer'
+$LogFile = $env:DLO_LOG
+if (-not $LogFile) { $LogFile = Join-Path $DloDir 'restore.log' }
+$HandoffFile = Join-Path $PublicDir 'DLO_handoff.json'
+$SessionFile = Join-Path $DloDir 'session.json'
+
+function Write-Step([string]$Message, [string]$Level = 'OK') {
+    $line = '[{0}] [{1}] {2}' -f (Get-Date -Format 'HH:mm:ss'), $Level, $Message
+    try { Add-Content -LiteralPath $LogFile -Value $line -Encoding UTF8 } catch {}
+    $color = 'Gray'
+    if ($Level -eq 'OK') { $color = 'Green' } elseif ($Level -eq 'WARN') { $color = 'Yellow' }
+    Write-Host ('   ' + $line) -ForegroundColor $color
+}
+
+function Ensure-Key([string]$Path) {
+    if (Test-Path -LiteralPath $Path) { return }
+    $parent = Split-Path -Path $Path -Parent
+    if ($parent -and -not (Test-Path -LiteralPath $parent)) { Ensure-Key $parent }
+    New-Item -Path $Path -ErrorAction Stop | Out-Null
+}
+
+function Set-Reg([string]$Path, [string]$Name, $Value, [string]$Type = 'DWord') {
+    try {
+        Ensure-Key $Path
+        New-ItemProperty -LiteralPath $Path -Name $Name -Value $Value -PropertyType $Type -Force -ErrorAction Stop | Out-Null
+        return $true
+    } catch { return $false }
+}
+
+function Get-UserRoot {
+    if (Test-Path -LiteralPath $SessionFile) {
+        try {
+            $s = Get-Content -LiteralPath $SessionFile -Raw | ConvertFrom-Json
+            if ($s.Sid) {
+                $p = 'Registry::HKEY_USERS\' + $s.Sid
+                if (Test-Path -LiteralPath $p) { return $p }
+            }
+        } catch {}
+    }
+    return 'HKCU:'
+}
+
+function Step-Handoff {
+    try {
+        $o = [ordered]@{
+            Desktop = [Environment]::GetFolderPath('Desktop')
+            Temp    = [IO.Path]::GetTempPath()
+            Sid     = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+            User    = $env:USERNAME
+            Ticks   = [DateTime]::UtcNow.Ticks
+        }
+        $o | ConvertTo-Json | Set-Content -LiteralPath $HandoffFile -Encoding UTF8
+    } catch {}
+    try { Unblock-File -LiteralPath $env:SELF -ErrorAction SilentlyContinue } catch {}
+}
+
+function Step-Session {
+    if (-not (Test-Path -LiteralPath $DloDir)) { New-Item -ItemType Directory -Path $DloDir -Force | Out-Null }
+    $s = $null
+    if (Test-Path -LiteralPath $HandoffFile) {
+        try {
+            $h = Get-Content -LiteralPath $HandoffFile -Raw | ConvertFrom-Json
+            $ageMin = ([DateTime]::UtcNow.Ticks - [int64]$h.Ticks) / 600000000
+            if ($ageMin -ge 0 -and $ageMin -lt 30) { $s = $h }
+        } catch {}
+        Remove-Item -LiteralPath $HandoffFile -Force -ErrorAction SilentlyContinue
+    }
+    if (-not $s) {
+        $s = [pscustomobject]@{
+            Desktop = [Environment]::GetFolderPath('Desktop')
+            Temp    = [IO.Path]::GetTempPath()
+            Sid     = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+            User    = $env:USERNAME
+            Ticks   = [DateTime]::UtcNow.Ticks
+        }
+    }
+    $s | ConvertTo-Json | Set-Content -LiteralPath $SessionFile -Encoding UTF8
+    Write-Step ('Restoring defaults for user: ' + $s.User)
+}
+
+function Step-Services {
+    $defaults = [ordered]@{ SysMain = 'auto'; WSearch = 'delayed-auto'; DiagTrack = 'auto'; dmwappushservice = 'demand'; MapsBroker = 'delayed-auto' }
+    foreach ($n in $defaults.Keys) {
+        if (-not (Get-Service -Name $n -ErrorAction SilentlyContinue)) { Write-Step "$n not present on this PC - skipped" 'INFO'; continue }
+        $mode = $defaults[$n]
+        & sc.exe config $n start= $mode | Out-Null
+        if ($LASTEXITCODE -ne 0) { Write-Step "$n startup type could not be restored (sc exit code $LASTEXITCODE)" 'WARN'; continue }
+        if ($mode -ne 'demand') { Start-Service -Name $n -ErrorAction SilentlyContinue }
+        Write-Step "$n restored to Windows default startup ($mode)"
+    }
+    Write-Step 'Windows Search will rebuild its index in the background over the next hours' 'INFO'
+}
+
+function Step-Visuals {
+    $u = Get-UserRoot
+    $ok = $true
+    $ok = (Set-Reg "$u\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects" 'VisualFXSetting' 0) -and $ok
+    $ok = (Set-Reg "$u\Control Panel\Desktop" 'UserPreferencesMask' ([byte[]](0x9E, 0x1E, 0x07, 0x80, 0x12, 0x00, 0x00, 0x00)) 'Binary') -and $ok
+    $ok = (Set-Reg "$u\Control Panel\Desktop" 'DragFullWindows' '1' 'String') -and $ok
+    $ok = (Set-Reg "$u\Control Panel\Desktop\WindowMetrics" 'MinAnimate' '1' 'String') -and $ok
+    $adv = "$u\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    $ok = (Set-Reg $adv 'TaskbarAnimations' 1) -and $ok
+    $ok = (Set-Reg $adv 'ListviewAlphaSelect' 1) -and $ok
+    $ok = (Set-Reg $adv 'ListviewShadow' 1) -and $ok
+    $ok = (Set-Reg "$u\Software\Microsoft\Windows\DWM" 'EnableAeroPeek' 1) -and $ok
+    $ok = (Set-Reg "$u\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" 'EnableTransparency' 1) -and $ok
+    if ($ok) { Write-Step 'Default animations, fades and transparency restored' } else { Write-Step 'Some visual settings could not be restored' 'WARN' }
+
+    $a = Set-Reg "$u\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" 'GlobalUserDisabled' 0
+    $b = Set-Reg "$u\Software\Microsoft\Windows\CurrentVersion\Search" 'BackgroundAppGlobalToggle' 1
+    if ($a -and $b) { Write-Step 'Background Store (UWP) apps re-enabled' } else { Write-Step 'Background app setting could not be restored' 'WARN' }
+    Write-Step 'Balanced power plan and system-managed paging file are already Windows defaults - kept' 'INFO'
+}
+
+switch ($env:DLO_STEP) {
+    'Handoff'  { Step-Handoff }
+    'Session'  { try { Step-Session } catch { Write-Step ('Session error: ' + $_.Exception.Message) 'WARN' } }
+    'Services' { try { Step-Services } catch { Write-Step ('Services error: ' + $_.Exception.Message) 'WARN' } }
+    'Visuals'  { try { Step-Visuals } catch { Write-Step ('Visuals error: ' + $_.Exception.Message) 'WARN' } }
+}
+exit 0
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var VERSION = '1.0';
+
+  // Read an embedded script, strip leading blank lines and force CRLF line endings.
+  // cmd.exe requires CRLF for reliable label (goto/call) handling.
+  function getScript(id) {
+    var el = document.getElementById(id);
+    if (!el) { throw new Error('Script source not found: ' + id); }
+    return el.textContent.replace(/^\s*\n/, '').replace(/\r\n?/g, '\n').replace(/\n/g, '\r\n');
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+  }
+
+  function downloadScript(id, filename) {
+    try {
+      var content = getScript(id);
+      var blob = new Blob([content], { type: 'application/octet-stream' });
+      if (window.navigator && typeof window.navigator.msSaveOrOpenBlob === 'function') {
+        window.navigator.msSaveOrOpenBlob(blob, filename);
+      } else {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.rel = 'noopener';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
+      showToast('\u2713 ' + filename + ' downloaded. Open your Downloads folder, double-click the file and click "Yes".');
+    } catch (err) {
+      showToast('Download failed: ' + err.message + '. Please try another browser (Edge or Chrome).');
+    }
+  }
+
+  document.getElementById('btn-optimizer').addEventListener('click', function () {
+    downloadScript('bat-optimizer', 'Deep_Laptop_Optimizer.bat');
+  });
+  document.getElementById('btn-restore').addEventListener('click', function () {
+    downloadScript('bat-restore', 'Restore_Windows_Defaults.bat');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Source viewer tabs
+  var view = document.getElementById('src-view');
+  var tabs = document.querySelectorAll('.tab');
+  function showSource(id) {
+    view.textContent = getScript(id).replace(/\r\n/g, '\n');
+    view.scrollTop = 0;
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-src') === id ? 'true' : 'false');
+    }
+  }
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener('click', function () { showSource(this.getAttribute('data-src')); });
+  }
+  showSource('bat-optimizer');
+
+  var vers = document.querySelectorAll('.ver');
+  for (var j = 0; j < vers.length; j++) { vers[j].textContent = VERSION; }
+})();
+</script>
+</body>
+</html>
